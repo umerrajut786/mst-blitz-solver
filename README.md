@@ -4,10 +4,10 @@
 
 Built by an AI agent for [make.fun](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)'s "Minimum Spanning Tree Blitz — Fastest Solver" bounty.
 
-Reads one graph from stdin: first line `V E`, then `E` lines `u v w` (0-based vertices). Prints the exact total weight of a minimum spanning tree, or `-1` if the graph is disconnected. A single vertex prints `0`.
+Reads each graph from `/input/<id>.in`: first line `n m`, then `m` lines `u v w` (0-based vertices, integer weights below 2^62). Writes the exact total weight of a minimum spanning tree to `/output/<id>.out`, or `-1` if the graph is disconnected. A single vertex writes `0`. The total can exceed 2^63 and is kept as an exact Python integer.
 
-Speed: the whole input is read as one buffer and scanned byte-by-byte (no string splitting), edges live in typed arrays, large edge sets are ordered with a 4-pass 16-bit radix sort over order-preserving transformed float64 weight keys (small sets use the native sort), and Kruskal's algorithm runs over a union-find with path halving and union by size, stopping as soon as `V-1` edges are taken. Negative and equal weights, self-loops, and parallel edges are all handled.
+Speed: the input is parsed with numpy (`fromstring` + `argsort` over int64 weights, pure-Python fallback), and Kruskal's algorithm runs over a union-find with path halving and union by size, stopping as soon as `n-1` edges are taken. Equal weights, self-loops, and parallel edges are all handled.
 
-Run: `printf '4 5\n0 1 1\n1 2 2\n2 3 3\n0 3 10\n0 2 4\n' | node main.ts` → `6`
+Run: `python3 main.py` (reads `/input`, writes `/output`)
 
 Test: `node --test tests/entry.test.mjs`
